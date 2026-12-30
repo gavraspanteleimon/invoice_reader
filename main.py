@@ -4,7 +4,7 @@ from invoice_parser.field_parser import parse_fields
 
 from invoice_parser.table_parser import parse_products 
 
-
+from quality_control.checker import check_invoice
 
 #put the 2 results in two variables
 text , table = load_pdf("input/sample_invoice.pdf") 
@@ -21,3 +21,11 @@ products  = parse_products(table)
 for product in products :
 
     print(product)
+
+
+problems = check_invoice(fields,products)
+
+if problems: 
+    print ("Check:" , problems)
+else:
+    print("ok")
