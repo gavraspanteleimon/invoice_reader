@@ -6,6 +6,8 @@ from invoice_parser.table_parser import parse_products
 
 from quality_control.checker import check_invoice
 
+from report_builder.excel_report import save_report
+
 #put the 2 results in two variables
 text , table = load_pdf("input/sample_invoice.pdf") 
 
@@ -29,3 +31,6 @@ if problems:
     print ("Check:" , problems)
 else:
     print("ok")
+
+results = [(fields,problems)]
+save_report  (results , "output/invoices.xlsx")
