@@ -2,6 +2,8 @@ from pdf_reader.pdf_loader import load_pdf
 
 from invoice_parser.field_parser import parse_fields
 
+from invoice_parser.table_parser import parse_products 
+
 
 
 #put the 2 results in two variables
@@ -13,3 +15,9 @@ fields = parse_fields(text)
 for name, value in fields.items():
 
     print(name,value)
+
+products  = parse_products(table)
+
+for product in products :
+
+    print(product)
