@@ -1,0 +1,17 @@
+# The toolbox, everyone makes their own
+venv/
+
+# Files that Python makes by itself
+__pycache__/
+
+# Secrets
+.env
+
+# Real invoices stay on my computer
+input/*
+
+# Only the fake sample goes to GitHub
+!input/sample_invoice.pdf
+
+# Results are made again every time
+output/
